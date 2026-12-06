@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-night-950: #0b0819;
+  --color-night-900: #120e26;
+  --color-night-800: #1b1636;
+  --color-night-700: #2a2350;
+  --color-night-600: #3b3270;
+  --color-gold-300: #ecd6a6;
+  --color-gold-400: #d4af6a;
+  --color-gold-500: #b8924c;
+}
+
+html, body, #root { min-height: 100%; }
+body { @apply bg-night-950 text-slate-100 font-sans antialiased; }
+
+.sky {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(124, 92, 255, 0.25), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(212, 175, 106, 0.10), transparent 60%),
+    linear-gradient(180deg, #0b0819 0%, #120e26 100%);
+}
+.sky::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .55;
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px, #ecd6a6, transparent),
+    radial-gradient(1px 1px at 300px 40px, #fff, transparent),
+    radial-gradient(1px 1px at 380px 210px, #fff, transparent),
+    radial-gradient(1px 1px at 60px 240px, #fff, transparent);
+  background-size: 420px 280px;
+}
+
+.card { @apply rounded-2xl border border-white/10 bg-white/[0.04] backdrop-blur-sm; }
+.input {
+  @apply w-full rounded-xl border border-white/15 bg-night-900/80 px-4 py-3 text-base text-white placeholder:text-slate-500
+         outline-none transition focus:border-gold-400 focus:ring-2 focus:ring-gold-400/30;
+  color-scheme: dark;
+}
+.label { @apply mb-1.5 block text-sm font-medium text-slate-300; }
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-b from-gold-300 to-gold-400 px-6 py-3.5
+         font-semibold text-night-950 shadow-lg shadow-gold-400/20 transition hover:brightness-105 active:scale-[.99]
+         disabled:cursor-not-allowed disabled:opacity-50;
+}
+.btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-slate-200 transition hover:bg-white/5; }
+
+/* ---- admin (light) ---- */
+.admin { @apply min-h-screen bg-slate-50 text-slate-800; }
+.admin .a-card { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+.admin .a-input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20; }
+.admin .a-btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg bg-indigo-600 px-3.5 py-2 text-sm font-medium text-white transition hover:bg-indigo-700 disabled:opacity-50; }
+.admin .a-btn-2 { @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-50; }
+.admin th { @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-slate-500; }
+.admin td { @apply px-3 py-2.5 align-top; }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spin-slow 18s linear infinite; }
